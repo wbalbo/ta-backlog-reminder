@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "TA Backlog Reminder",
+  "version": "1.0.0",
+  "description": "Personal focus panel shown on TrueAchievements to nudge attention back to current backlog goals.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "TA Backlog Reminder"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.trueachievements.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
