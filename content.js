@@ -21,6 +21,9 @@
   host.id = 'ta-backlog-reminder-host';
   // Order matters: `all: initial` wipes every property to defaults, so it must
   // come FIRST. The properties after it are the ones that actually take effect.
+  // pointer-events: none on the host means clicks pass through any "empty" area
+  // of the host's layout box to the underlying page; the visible panel inside
+  // the shadow root re-enables pointer-events on itself.
   host.style.cssText = [
     'all: initial',
     'position: fixed',
@@ -30,7 +33,7 @@
     'display: block',
     'width: auto',
     'height: auto',
-    'pointer-events: auto'
+    'pointer-events: none'
   ].join(';');
   const shadow = host.attachShadow({ mode: 'open' });
   document.documentElement.appendChild(host);
@@ -58,6 +61,9 @@
         border-bottom-left-radius: 6px;
         box-shadow: -8px 8px 24px rgba(0, 0, 0, 0.45);
         overflow: hidden;
+        /* Re-enable pointer events here; the host has pointer-events: none so
+           empty regions of the host's layout box stay click-through to the page. */
+        pointer-events: auto;
       }
 
       .root.collapsed .panel {

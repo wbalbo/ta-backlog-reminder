@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TA Backlog Reminder",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Personal focus panel shown on TrueAchievements to nudge attention back to current backlog goals.",
   "permissions": ["storage"],
   "icons": {
