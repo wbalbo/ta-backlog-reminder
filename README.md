@@ -1,10 +1,11 @@
+![Panel docked on TrueAchievements](screenshots/example.jpg)
 # TA Backlog Reminder
 
-A personal focus panel injected into TrueAchievements pages. Three editable fields — "this week", "fortnight", "online boosts" — auto-saved to `chrome.storage.sync` so they follow you across devices.
+A personal focus panel is injected into TrueAchievements pages. Three editable fields — "this week", "fortnight", "online boosts" — auto-saved to `chrome.storage.sync` so they follow you across devices.
 
 ## Install (Edge, unpacked)
 
-1. Open `edge://extensions`
+1. Open `edge://extensions.`
 2. Enable **Developer mode** (toggle, bottom-left)
 3. Click **Load unpacked**
 4. Select this folder (`ta-backlog-reminder`)
@@ -24,7 +25,7 @@ Same steps work in Chrome via `chrome://extensions`.
 
 The three field labels live in the `FIELDS` array near the top of `content.js`:
 
-```javascript
+```JavaScript
 const FIELDS = [
   { key: 'thisWeek',  label: 'Games to play or complete this week' },
   { key: 'fortnight', label: 'Game Pass — focus until next fortnight' },
